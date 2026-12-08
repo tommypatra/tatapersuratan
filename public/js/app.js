@@ -21,14 +21,14 @@ function appShowNotification(vStatus, vPesan) {
 }
 
 function appPilihAkses(hakakses){
-    let pilih='<ul>';	
+    let pilih='<ul>';
     let link;
     jQuery.each(hakakses, function(index, item) {
         link = "{{ route('akun-set-akses', ['grup_id' => ':grup_id']) }}";
         link = link.replace(':grup_id', item.grup_id);
         pilih+='<li><a href="'+link+'">'+item.grup.grup+'</a></li>';
-    });			
-    pilih+='</ul>';	
+    });
+    pilih+='</ul>';
     return pilih;
 }
 
@@ -40,18 +40,18 @@ function convertTimestamp(utcTimestamp) {
 
 var my_date_format = function (input) {
     var d = new Date(Date.parse(input.replace(/-/g, "/")));
-    var month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 
+    var month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
     'Nov', 'Dec'];
-    var date = d.getDay().toString() + " " + month[d.getMonth().toString()] + ", " + 
+    var date = d.getDay().toString() + " " + month[d.getMonth().toString()] + ", " +
     d.getFullYear().toString();
     return (date);
-}; 
+};
 
 function waktuLalu(timestamp,skrng=null,lbl='lalu') {
     var waktu = "";
     if (timestamp) {
         var phpDate = new Date(timestamp.replace(/-/g, '/')); // Convert MySQL timestamp string to Date object
-        
+
         if(!skrng)
             skrng = Date.now();
         else
@@ -91,12 +91,12 @@ function is_image(fileType) {
 
 function cekNilaiArray(dataArray, targetUserId, colName) {
     return dataArray.some(item => item[colName] === targetUserId);
-}   
+}
 
 function cariArray(dataArray, targetUserId, colName) {
     return dataArray.filter(item => item[colName] === targetUserId);
 
-}   
+}
 
 function getCurrentDateTime() {
     const now = new Date();
@@ -123,7 +123,7 @@ function isUserInDisposisi(tujuanArray, userId) {
         }
     }
     return false;
-}    
+}
 
 function showHideModal(el,status=true){
     if(status){
@@ -134,8 +134,8 @@ function showHideModal(el,status=true){
         myModalForm.toggle();
     }else{
         const cmodal = document.querySelector('#'+el);
-        const modal = bootstrap.Modal.getInstance(cmodal);    
-        modal.hide();      
+        const modal = bootstrap.Modal.getInstance(cmodal);
+        modal.hide();
     }
 }
 
@@ -150,7 +150,7 @@ function labelSetupVerifikasi(is_diajukan=null,is_diterima=null,catatan=null,ver
         if(is_diterima!==null && is_diterima!==''){
             clrtmp=(is_diterima)?'success':'danger';
             label_disetujui=(is_diterima)?`<span class="badge bg-${clrtmp}">Diterima</span>`:`<span class="badge bg-danger">Ditolak</span>`;
-        }        
+        }
     }
 
     if(verifikator!==null && verifikator!==''){
@@ -164,7 +164,7 @@ function labelSetupVerifikasi(is_diajukan=null,is_diterima=null,catatan=null,ver
                 <h4 class="alert-heading">Catatan Validasi</h4>
                 <p>${catatan}</p>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>                    
+            </div>
         `;
     }
 
@@ -177,7 +177,7 @@ function ajaxRequest(url, method, data=null, adaResponError=false, successCallba
         data.forEach(function(value, key) {
             if (value instanceof File) {
                 hasFile = true;
-                
+
             }
         });
     }
@@ -186,7 +186,7 @@ function ajaxRequest(url, method, data=null, adaResponError=false, successCallba
         type: method,
         data: data,
         contentType: hasFile ? false : 'application/x-www-form-urlencoded; charset=UTF-8',
-        processData: !hasFile,        
+        processData: !hasFile,
         success: function(response) {
             if (successCallback) {
                 successCallback(response);
@@ -199,10 +199,10 @@ function ajaxRequest(url, method, data=null, adaResponError=false, successCallba
 
             // if (jqXHR.status === 401) {
             //     forceLogout();
-            // } else 
-            if (jqXHR.status === 403) {
-                window.location.replace(vBaseUrl+'/akun-dashboard');
-            } else {
+            // } else
+            // if (jqXHR.status === 403) {
+            //     window.location.replace(vBaseUrl+'/akun-dashboard');
+            // } else {
                 if (jqXHR.status === 422) {
                     const errors = jqXHR.responseJSON.errors;
                     $.each(errors, function(index, dt) {
@@ -211,11 +211,11 @@ function ajaxRequest(url, method, data=null, adaResponError=false, successCallba
                 } else {
                     toastr.error(jqXHR.responseJSON.message, 'terjadi kesalahan');
                 }
-            }
+            // }
             if (errorCallback) {
                 errorCallback(jqXHR, textStatus, errorThrown);
             }
-            
+
         }
     };
     $.ajax(ajaxOptions);
@@ -256,9 +256,9 @@ function cekStatusToken(){
     $.ajax({
         type: 'GET',
         url: `${vBaseUrl}/api/cek-akses/global`,
-        async: false, 
+        async: false,
         success: function(response) {
             console.log(response);
         }
-    });		
+    });
 }
