@@ -53,7 +53,7 @@ Route::post('refresh-token', [AuthController::class, 'refreshToken']);
 Route::post('kirim-notifikasi', [NotifikasiController::class, 'kirim']);
 
 
-Route::middleware(['jwt.auth'])->group(function () {
+Route::middleware(['jwt.auth.refresh'])->group(function () {
     Route::get('cek-akses/{grup}', [UtilityController::class, 'cekAkses']);
     Route::get('get-pola-spesimen', [UtilityController::class, 'getPolaSpesimen']);
 
