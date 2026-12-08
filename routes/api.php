@@ -52,10 +52,10 @@ Route::post('refresh-token', [AuthController::class, 'refreshToken']);
 
 Route::post('kirim-notifikasi', [NotifikasiController::class, 'kirim']);
 
-Route::get('get-pola-spesimen', [UtilityController::class, 'getPolaSpesimen']);
 
 Route::middleware(['jwt.auth.refresh'])->group(function () {
     Route::get('cek-akses/{grup}', [UtilityController::class, 'cekAkses']);
+Route::get('get-pola-spesimen', [UtilityController::class, 'getPolaSpesimen']);
 
     Route::get('get-menu/{id}', [MenuController::class, 'getMenu']);
     Route::get('info-tujuan-disposisi', [UtilityController::class, 'infoDisposisi']);
