@@ -52,6 +52,7 @@ Route::post('refresh-token', [AuthController::class, 'refreshToken']);
 
 Route::post('kirim-notifikasi', [NotifikasiController::class, 'kirim']);
 
+Route::get('get-pola-spesimen', [UtilityController::class, 'getPolaSpesimen']);
 
 Route::middleware(['jwt.auth.refresh'])->group(function () {
     Route::get('cek-akses/{grup}', [UtilityController::class, 'cekAkses']);
@@ -67,7 +68,6 @@ Route::middleware(['jwt.auth.refresh'])->group(function () {
     Route::post('ajukan-surat-keluar', [SuratKeluarController::class, 'ajukan']);
     Route::post('proses-ajuan-surat-keluar', [SuratKeluarController::class, 'prosesAjuan']);
     Route::post('get-surat-masuk', [UtilityController::class, 'getSuratMasuk']);
-    Route::get('get-pola-spesimen', [UtilityController::class, 'getPolaSpesimen']);
     Route::get('get-akses-pola', [UtilityController::class, 'getAksesPola']);
     Route::get('get-akses-disposisi', [UtilityController::class, 'getAksesDisposisi']);
     Route::get('get-kategori-surat-masuk', [UtilityController::class, 'getKategoriSuratMasuk']);
