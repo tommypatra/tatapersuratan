@@ -6,15 +6,15 @@ var CrudModule = (function() {
 
     function setApi(apiUrl) {
         vApi = apiUrl;
-    }    
+    }
 
     function setFilter(filter) {
         vFilter = filter;
-    }    
+    }
 
     function setKeyword(keyword) {
         vKeyword = keyword;
-    }    
+    }
 
     function fRead(page = 1, displayDataFunc) {
         vPage = page;
@@ -26,12 +26,12 @@ var CrudModule = (function() {
             error: function(jqXHR, textStatus, errorThrown) {
                 // if (jqXHR.status === 401) {
                 //     forceLogout('Mohon login kembali');
-                // } else 
-                if (jqXHR.status === 403) {
-                    window.location.replace(vBaseUrl+'/akun-dashboard');
-                } else{                
+                // } else
+                // if (jqXHR.status === 403) {
+                //     window.location.replace(vBaseUrl+'/akun-dashboard');
+                // } else{
                     console.error(errorThrown);
-                }
+                // }
             }
         });
     }
@@ -94,7 +94,7 @@ var CrudModule = (function() {
             type: 'post',
             url: setup_ajax.url,
             contentType: false,
-            processData: false,            
+            processData: false,
             data: dataForm,
             dataType: 'json',
             success: function(response) {
@@ -104,7 +104,7 @@ var CrudModule = (function() {
                 callback(error);
             }
         });
-    }    
+    }
 
     function fSave(setup_ajax, dataForm, callback) {
         $.ajax({
@@ -122,7 +122,7 @@ var CrudModule = (function() {
                 appShowNotification(false, ['Something went wrong. Please try again later.']);
             }
         });
-    }    
+    }
 
     function initDisplayData(displayDataFunc) {
         return function(response) {
@@ -142,7 +142,7 @@ var CrudModule = (function() {
                 let liClass = link.active ? 'page-item active' : 'page-item';
                 let disabled = link.url === null ? ' disabled' : '';
                 let html = `<li class="${liClass}${disabled}">
-                            <a href="javascript:;" class="page-link" 
+                            <a href="javascript:;" class="page-link"
                                 data-page="${link.url ? new URL(link.url).searchParams.get('page') : ''}">
                                 ${link.label}
                             </a>
@@ -151,7 +151,7 @@ var CrudModule = (function() {
             });
 
             paginationInfo.append(
-                `<div>Data ke <span class="badge bg-secondary">${response.meta.from}</span> 
+                `<div>Data ke <span class="badge bg-secondary">${response.meta.from}</span>
                 dari <span class="badge bg-secondary">${response.meta.total}</span> total data</div>`
             );
         }
@@ -163,7 +163,7 @@ var CrudModule = (function() {
             var fieldInfo = key;
             if (fieldInfo) {
                 var fieldAction = value.action;
-                var fieldElmt = $(formElmt).find('[id="' + key + '"]');                
+                var fieldElmt = $(formElmt).find('[id="' + key + '"]');
                 if (fieldAction === "val") {
                     fieldElmt.val("");
                 } else if (fieldAction === "select2") {
@@ -171,14 +171,14 @@ var CrudModule = (function() {
                 }
             }
         });
-    }    
+    }
 
     function populateEditForm(data, formFieldMapping, formElmt = '#myForm') {
         $.each(data, function(key, value) {
             var fieldInfo = formFieldMapping[key];
             if (fieldInfo) {
                 var fieldAction = fieldInfo.action;
-                var fieldElmt = $(formElmt).find('[id="' + key + '"]');                
+                var fieldElmt = $(formElmt).find('[id="' + key + '"]');
                 if (fieldAction === "val") {
                     fieldElmt.val(value);
                 } else if (fieldAction === "select2") {
@@ -186,8 +186,8 @@ var CrudModule = (function() {
                 }
             }
         });
-    }    
-    
+    }
+
     return {
         fRead:fRead,
         fEdit:fEdit,
