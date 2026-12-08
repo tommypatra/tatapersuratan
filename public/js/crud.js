@@ -30,7 +30,7 @@ var CrudModule = (function() {
                 // if (jqXHR.status === 403) {
                 //     window.location.replace(vBaseUrl+'/akun-dashboard');
                 // } else{
-                    console.error(errorThrown);
+                console.error(errorThrown);
                 // }
             }
         });
